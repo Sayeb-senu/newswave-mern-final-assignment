@@ -1,0 +1,1 @@
+import Contact from '../models/Contact.js';export async function sendMessage(req,res,next){try{const {name,email,subject,message}=req.body;if(!name||!email||!subject||!message)return res.status(400).json({message:'Please complete every field'});await Contact.create({name,email,subject,message});res.status(201).json({message:'Message received. Thank you!'});}catch(e){next(e);}}
