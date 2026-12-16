@@ -3,21 +3,25 @@
 A full-stack news portal built with React, Vite, Tailwind CSS, Zustand, Node.js, Express, MongoDB and JWT authentication.
 
 ## Features
-- Responsive homepage with featured and latest news
-- News listing, category filtering, search and article details
-- Register, login and JWT-protected routes
-- Authenticated users can create, edit and delete their own articles
-- User profile editing and contact form
-- MongoDB persistence and Cloudinary-ready image URL support
+- Responsive homepage with six featured news stories and category discovery
+- Browse, search, filter and read full news articles
+- Register/login with bcrypt password hashing and JWT authentication
+- Protected user dashboard: publish, edit and delete your own articles
+- Update profile and submit contact messages
+- Security headers, API rate limiting and owner-only article mutations
 
 ## Project structure
-- `client/` — React frontend
-- `server/` — Express REST API
+- `client/` — React + Vite frontend
+- `server/` — Express + Mongoose REST API
 
-## Setup
-See `client/README.md` and `server/README.md` for local setup and environment variables.
+## Run locally
+See [Client setup](client/README.md) and [Server setup](server/README.md). Copy each `.env.example` to `.env` and configure the values. Never commit real secrets.
 
 ## Deployment
-Deploy `server` to Render and `client` to Vercel. Configure the environment variables documented in each folder.
+1. Deploy `server` to Render with Root Directory `server`, Build Command `npm install`, Start Command `npm start`.
+2. Add `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL` (your Vercel frontend URL), and `NODE_ENV=production` to Render.
+3. Deploy `client` to Vercel with Root Directory `client`, Build Command `npm run build`, Output Directory `dist`.
+4. Set Vercel `VITE_API_URL` to your Render API URL ending in `/api`.
+5. Configure MongoDB Atlas network access for your Render service.
 
-> Never commit real secrets. Use `.env.example` as a template.
+Article images currently use image URLs supplied by the author. A Cloudinary upload integration can be added for managed uploads.
