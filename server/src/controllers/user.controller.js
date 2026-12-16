@@ -1,0 +1,1 @@
+export async function updateProfile(req,res,next){try{const {name,bio}=req.body;if(name!==undefined)req.user.name=name;if(bio!==undefined)req.user.bio=bio;await req.user.save();res.json({user:{id:req.user._id,name:req.user.name,email:req.user.email,bio:req.user.bio,role:req.user.role}});}catch(e){next(e);}}
